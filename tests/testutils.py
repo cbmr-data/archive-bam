@@ -104,7 +104,7 @@ def create_record(
 
 
 def to_dict(value: pysam.AlignedSegment | pysam.AlignmentHeader) -> dict[str, object]:
-    """Helper function to serialize aligments that also silences type warnings"""
+    """Helper function to serialize alignments that also silences type warnings"""
     return value.to_dict()  # type: ignore[any, no-untyped-call]
 
 

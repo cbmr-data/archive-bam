@@ -143,7 +143,7 @@ def test_read_fastq__checksum_excludes_separator_line(tmp_path: Path) -> None:
 
 def test_read_fastq__checksum_of_raw_bytes(tmp_path: Path) -> None:
     # lowercase bases are hashed as is, and so are non-ASCII bytes
-    data = b"@r1 caf\xe9\nacgt.\n+\n!#5I~\n"
+    data = b"@r1 baf\xe9\nacgt.\n+\n!#5I~\n"
     filename = tmp_path / "reads.fq"
     filename.write_bytes(data)
     checksum = Checksum()
@@ -426,7 +426,7 @@ def _parse_header(tmp_path: Path, header: str) -> tuple[str, str, str | None]:
         pytest.param("r1\vmeta", "r1", "\v", "meta", id="vertical-tab"),
         pytest.param("r1\fmeta", "r1", "\f", "meta", id="form-feed"),
         pytest.param("r1\rmeta", "r1", "\r", "meta", id="carriage-return"),
-        pytest.param("r1 caf\udce9", "r1", " ", "caf\udce9", id="non-ascii-meta"),
+        pytest.param("r1 baf\udce9", "r1", " ", "baf\udce9", id="non-ascii-meta"),
         pytest.param("r1 a\x00b", "r1", " ", "a\x00b", id="control-chars-in-meta"),
         pytest.param(
             "A00123:8:H5KJ7DSXX:1:1101:15589:1000 1:N:0:ACGTACGT+TGCATGCA",

@@ -84,7 +84,7 @@ class ArchivalTag(enum.StrEnum):
 class ArchivalFlag(enum.IntFlag):
     Skip = 0b1  # Read must not be dumped
     Archived = 0b10  # Unmapped copy of original read
-    Modified = 0b100  # Archived because mappped seq/quals were modified beyond trimming
+    Modified = 0b100  # Archived because mapped seq/quals were modified beyond trimming
     Merged = 0b1000  # Archived because read pair was merged
     Summary = 0b10000  # Read counts and hashes of the archived FASTQ files
 
@@ -498,7 +498,6 @@ def archive_pe_records(
 
         for fastq, samflags in ((fastq1, 0x4D), (fastq2, 0x8D)):
             aln = archive_read(fastq, header=header, readgroup=readgroup)
-            # Query names are modified to (hopefully) perserve name order
             aln.flag = samflags  # pair, both unmapped, first or last segment
             yield flag_read(aln, flags)
     else:
@@ -700,7 +699,7 @@ def flag_read(
 
 
 def _mark_as_modified(record: pysam.AlignedSegment) -> pysam.AlignedSegment:
-    # Query names are modified to (hopefully) perserve name order of dumped reads
+    # Query names are modified to (hopefully) preserve name order of dumped reads
     record.query_name = f"{record.query_name}{MODIFIED_READ_SUFFIX}"
 
     # Primary lines must be skipped when dumping FASTQ
@@ -779,7 +778,7 @@ def _update_and_validate_alignment(
         case "identical":
             pass
         case other:
-            raise ValueError(f"unexpeced result: {other!r}")
+            raise ValueError(f"unexpected result: {other!r}")
 
     _add_tags(record, fastq_pos)
 

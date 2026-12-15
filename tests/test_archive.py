@@ -110,8 +110,8 @@ COMMAND_LINE_ARGUMENTS = [
     pytest.param(["a\nb", "c\r\nd"], id="newlines"),
     pytest.param(["it's \\\n"], id="quote-backslash-newline"),
     pytest.param(["\x1b[31m\x7f"], id="control-characters"),
-    pytest.param(["caf\u00e9"], id="non-ASCII"),
-    pytest.param(["caf\u00e9\n\u0085\u2028"], id="non-ASCII-non-printable"),
+    pytest.param(["baf\u00e9"], id="non-ASCII"),
+    pytest.param(["baf\u00e9\n\u0085\u2028"], id="non-ASCII-non-printable"),
     # bytes that are not valid UTF-8 are decoded as lone surrogates in `sys.argv`
     pytest.param([b"\xff\xfe.fq".decode("utf-8", "surrogateescape")], id="undecodable"),
 ]
@@ -152,7 +152,7 @@ def test_create_archival_header__records_format_version_and_archive_id(
     assert get_archive_ids(header) == {"a-b:c": "archive-bam"}
 
 
-@pytest.mark.parametrize("archive_id", ["", "a b", "a\tb", "caf\u00e9"])
+@pytest.mark.parametrize("archive_id", ["", "a b", "a\tb", "baf\u00e9"])
 def test_create_archival_header__rejects_invalid_archive_ids(archive_id: str) -> None:
     template = pysam.AlignmentHeader.from_dict({"HD": {"VN": "1.6"}})
     with pytest.raises(ValueError, match="invalid archive ID"):
@@ -1906,7 +1906,7 @@ META_DATA = [
     pytest.param("\v", "meta", (_bytes(b"\vmeta"), "BC"), id="vertical-tab"),
     pytest.param("\f", "meta", (_bytes(b"\fmeta"), "BC"), id="form-feed"),
     pytest.param("\r", "meta", (_bytes(b"\rmeta"), "BC"), id="carriage-return"),
-    pytest.param(" ", "caf\udce9", (_bytes(b" caf\xe9"), "BC"), id="non-ascii"),
+    pytest.param(" ", "baf\udce9", (_bytes(b" baf\xe9"), "BC"), id="non-ascii"),
     pytest.param(
         " ",
         "a\x00\x1f\x7fb",

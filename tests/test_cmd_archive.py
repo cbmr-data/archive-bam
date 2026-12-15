@@ -406,7 +406,7 @@ def test_archive__read_names_end_at_any_whitespace(tmp_path: Path) -> None:
                 b"r2\tBC:Z:ACGT\tRX:Z:TTGA",
                 b"r3 ",
                 b"r4\t",
-                b"r5 caf\xe9",
+                b"r5 baf\xe9",
             )
         )
     )
@@ -420,7 +420,7 @@ def test_archive__read_names_end_at_any_whitespace(tmp_path: Path) -> None:
         ("r2", array.array("B", b"\tBC:Z:ACGT\tRX:Z:TTGA")),
         ("r3", ""),
         ("r4", array.array("B", b"\t")),
-        ("r5", array.array("B", b" caf\xe9")),
+        ("r5", array.array("B", b" baf\xe9")),
     ]
 
 

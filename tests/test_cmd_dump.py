@@ -252,7 +252,7 @@ HEADERS = [
     (b"r6", b"\t"),
     (b"r7", b"\vmeta"),
     (b"r8", b"\rmeta"),
-    (b"r9", b" caf\xe9 \xff"),
+    (b"r9", b" baf\xe9 \xff"),
     (b"r10", b" a\x00\x7fb"),
 ]
 

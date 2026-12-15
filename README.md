@@ -52,10 +52,10 @@ as the FASTQ files.
 There are two options for converting alignment files produced by `archive-bam`
 to FASTQ files:
 
-1. Using the `archive-bam dump` command, for producing a (near) exact copy of
-   the original copy.
-2. Using `samtools fastq` to produce a FASTQ file that retains the read names,
-   bases, and and quality scores of the original FASTQ file.
+- Using the `archive-bam dump` command, for producing a (near) exact copy of the
+  original copy.
+- Using `samtools fastq` to produce a FASTQ file that retains the read names,
+  bases, and and quality scores of the original FASTQ file.
 
 Both of these methods are subject to the limitations described below.
 
@@ -74,8 +74,9 @@ order is desired.
 
 ### Dumping FASTQ reads using `archive-bam dump`
 
-Assuming that the sorting matches the original FASTQ files, the `archive-bam
-dump` command will produce a near exact copy of the original FASTQ file:
+Assuming that the sorting matches the original FASTQ files, the
+`archive-bam dump` command will produce a near exact copy of the original FASTQ
+file:
 
 ```bash
 archive-bam dump --alignment archive.bam --output-prefix reads
@@ -84,7 +85,7 @@ archive-bam dump --alignment archive.bam --output-prefix reads
 This writes paired reads to `reads_1.fq.gz` and `reads_2.fq.gz`, and single-end
 reads to `reads.fq.gz`, preserving all properties of the original FASTQ file,
 excepting those described in the 'Limitations' section. Depending on the content
-of the BAM file, one ore more of these files may be empty.
+of the BAM file, one or more of these files may be empty.
 
 ### Dumping FASTQ reads using `samtools fastq`
 

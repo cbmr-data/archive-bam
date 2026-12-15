@@ -24,7 +24,6 @@ SOURCES = (
 
 @session(uv_groups=["linting"], uv_quiet=QUIET)
 def style(session: Session) -> None:
-    session.install("--group", "dev", ".")
     session.run("ruff", "format", "--check", *SOURCES)
 
 
@@ -48,16 +47,11 @@ def tests(session: Session) -> None:
 
 @session(uv_groups=["testing"], uv_quiet=QUIET)
 def fast_tests(session: Session) -> None:
-    # Install in development mode for coverage analysis
-    # session.install("--group", "dev", "-e", ".")
-
     session.run(*_pytest(slow=False))
 
 
 @session(uv_groups=["testing"], uv_quiet=QUIET)
 def slow_tests(session: Session) -> None:
-    session.install("--group", "dev", ".")
-
     session.run(*_pytest(slow=True))
 
 
