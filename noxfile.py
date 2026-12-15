@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from nox import Session, options
 from nox_uv import session
 
+options.default_venv_backend = "uv"
 options.sessions = [
     "precommit",
     "style",
