@@ -1,0 +1,35 @@
+__pycache__
+
+# Temporary files
+*.swp
+.\#*
+\#*
+*~
+
+# Packaging
+MANIFEST
+dist/
+build/
+sdist/
+*.egg/
+*.egg-info/
+
+# Misc
+.coverage
+.eggs/
+.harper-dictionary.txt
+.mypy_cache/
+.nox
+.pytype
+.vscode/
+cov*.xml
+coverage.*
+docs/_build/
+venv
+*.patch
+*.pdf
+*.md
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
