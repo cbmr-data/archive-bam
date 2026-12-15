@@ -31,7 +31,7 @@ testing = [
 ]
 
 linting = [
-  "ruff>=0.16.5",
+  "ruff>=0.17.7",
 ]
 
 typing = [
