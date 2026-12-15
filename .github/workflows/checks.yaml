@@ -22,8 +22,18 @@ jobs:
 
       - uses: j178/prek-action@v3.1.2
 
-  lints:
+  nox:
+    name: ${{ matrix.tests }}
     runs-on: ubuntu-slim
+
+    strategy:
+      matrix:
+        include:
+          - tests: style lints typing
+          - tests: fast_tests
+          - tests: slow_tests
+      # Do not auto-cancel other runners if one fails
+      fail-fast: false
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -33,17 +43,4 @@ jobs:
           enable-cache: true
 
       - name: nox
-        run: uv run nox -s style lints typing
-
-  tests:
-    runs-on: ubuntu-slim
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.4.2
-        with:
-          version: "latest"
-          enable-cache: true
-
-      - name: nox
-        run: uv run nox -s tests
+        run: uv run nox -s ${{ matrix.tests }}
