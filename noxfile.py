@@ -26,7 +26,7 @@ SOURCES = (
 
 @session(uv_groups=["precommit"], uv_quiet=QUIET)
 def precommit(session: Session) -> None:
-    session.run("prek", "run", "--all-files", "--skip", "no-commit-to-branch")
+    session.run("prek", "run", "--all-files")
 
 
 @session(uv_groups=["linting"], uv_quiet=QUIET)
@@ -47,7 +47,7 @@ def typing(session: Session) -> None:
 @session(uv_groups=["testing"], uv_quiet=QUIET)
 def tests(session: Session) -> None:
     session.run(
-        *_pytest(slow=False, coverage=True),
+        *_pytest(slow=None, coverage=True),
         env={"COVERAGE_FILE": os.path.join(tempfile.gettempdir(), "coverage")},  # noqa: PTH118
     )
 
