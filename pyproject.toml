@@ -46,6 +46,9 @@ dev = [
   { include-group = "testing" },
   { include-group = "typing" },
 ]
+precommit = [
+  "prek>=0.6.1",
+]
 
 [build-system]
 requires = ["hatchling"]

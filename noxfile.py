@@ -8,6 +8,7 @@ from nox import Session, options
 from nox_uv import session
 
 options.sessions = [
+    "precommit",
     "style",
     "lints",
     "typing",
@@ -20,6 +21,11 @@ SOURCES = (
     "src",
     "tests",
 )
+
+
+@session(uv_groups=["precommit"], uv_quiet=QUIET)
+def precommit(session: Session) -> None:
+    session.run("prek", "run", "--all-files", "--skip", "no-commit-to-branch")
 
 
 @session(uv_groups=["linting"], uv_quiet=QUIET)
